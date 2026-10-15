@@ -5,13 +5,31 @@ using UnityEngine.InputSystem;
 public class Momma : MonoBehaviour
 {
     public float moveSpeed = 5f;
+    public float moveDistance = 0.5f;
+    public LayerMask solidObjectsLayer;
 
     private bool isMoving;
     private Vector2 input;
 
+    private Animator animator;
+    private BoxCollider2D feetCollider;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+        feetCollider = GetComponent<BoxCollider2D>();
+    }
+
+
     public void OnMove(InputValue value)
     {
         input = value.Get<Vector2>();
+
+        if (input != Vector2.zero)
+        {
+            animator.SetFloat("moveX", input.x);
+            animator.SetFloat("moveY", input.y);
+        }
 
         if (input.x != 0)
         {
@@ -25,11 +43,16 @@ public class Momma : MonoBehaviour
         {
             var targetPos = transform.position;
 
-            targetPos.x += input.x;
-            targetPos.y += input.y;
+            targetPos.x += input.x * moveDistance;
+            targetPos.y += input.y * moveDistance;
 
-            StartCoroutine(Move(targetPos));
+            if (IsWalkable(targetPos))
+            {
+                StartCoroutine(Move(targetPos));
+            }
         }
+
+        animator.SetBool("isMoving", isMoving);
     }
 
     IEnumerator Move(Vector3 targetPos)
@@ -50,5 +73,21 @@ public class Momma : MonoBehaviour
         transform.position = targetPos;
 
         isMoving = false;
+    }
+
+    private bool IsWalkable(Vector3 targetPos)
+    {
+
+        Vector2 feetPosition =
+            (Vector2)targetPos + feetCollider.offset;
+
+        Collider2D collision = Physics2D.OverlapBox(
+            feetPosition,
+            feetCollider.size * 0.8f,
+            0f,
+            solidObjectsLayer
+        );
+
+        return collision == null;
     }
 }

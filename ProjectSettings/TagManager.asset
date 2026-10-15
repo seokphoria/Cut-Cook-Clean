@@ -11,9 +11,9 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
+  - SolidObjects
+  - SolidObjects2
+  - Walls
   - 
   - 
   - 
@@ -44,8 +44,26 @@ TagManager:
   - name: Background
     uniqueID: 2269693023
     locked: 0
+  - name: Background2
+    uniqueID: 958238895
+    locked: 0
+  - name: Foreground
+    uniqueID: 4175322879
+    locked: 0
+  - name: Foreground2
+    uniqueID: 3674057997
+    locked: 0
   - name: Player
     uniqueID: 2773307905
+    locked: 0
+  - name: WorldObjects
+    uniqueID: 4080743029
+    locked: 0
+  - name: WorldObjects2
+    uniqueID: 218720053
+    locked: 0
+  - name: Collisions
+    uniqueID: 1674548029
     locked: 0
   m_RenderingLayers:
   - Default
