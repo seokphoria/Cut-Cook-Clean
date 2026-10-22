@@ -14,12 +14,25 @@ public class Momma : MonoBehaviour
     private Animator animator;
     private BoxCollider2D feetCollider;
 
+    private IInteractable currentInteractable;
+
     private void Awake()
     {
+        Debug.Log("MOMMA SCRIPT STARTED");
         animator = GetComponent<Animator>();
         feetCollider = GetComponent<BoxCollider2D>();
     }
 
+    private void Start()
+    {
+        if (GameManager.Instance != null &&
+            GameManager.Instance.hasSavedPlayerPosition)
+        {
+            transform.position = GameManager.Instance.playerPosition;
+
+            Debug.Log("Restored Momma position: " + transform.position);
+        }
+    }
 
     public void OnMove(InputValue value)
     {
@@ -89,5 +102,37 @@ public class Momma : MonoBehaviour
         );
 
         return collision == null;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        IInteractable interactable = other.GetComponent<IInteractable>();
+
+        if (interactable != null)
+        {
+            currentInteractable = interactable;
+            Debug.Log("Can interact with: " + other.name);
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        IInteractable interactable = other.GetComponent<IInteractable>();
+
+        if (interactable != null && interactable == currentInteractable)
+        {
+            currentInteractable = null;
+            Debug.Log("Left interaction zone");
+        }
+    }
+
+    public void OnInteract(InputValue value)
+    {
+        if (value.isPressed && currentInteractable != null)
+        {
+            Debug.Log("Interact pressed!");
+            GameManager.Instance.SavePlayerPosition(transform.position);
+            currentInteractable.Interact();
+        }
     }
 }

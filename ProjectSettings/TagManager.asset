@@ -65,6 +65,15 @@ TagManager:
   - name: Collisions
     uniqueID: 1674548029
     locked: 0
+  - name: GUI
+    uniqueID: 1144198941
+    locked: 0
+  - name: Text
+    uniqueID: 1594610703
+    locked: 0
+  - name: Transition
+    uniqueID: 1366494165
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
