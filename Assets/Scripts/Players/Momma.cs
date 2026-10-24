@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class Momma : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    public float moveDistance = 0.5f;
+    public float moveDistance = 1f;
     public LayerMask solidObjectsLayer;
 
     private bool isMoving;
@@ -15,7 +15,8 @@ public class Momma : MonoBehaviour
     private BoxCollider2D feetCollider;
 
     private IInteractable currentInteractable;
-
+    
+    // Grab necessary components at game start
     private void Awake()
     {
         Debug.Log("MOMMA SCRIPT STARTED");
@@ -23,6 +24,7 @@ public class Momma : MonoBehaviour
         feetCollider = GetComponent<BoxCollider2D>();
     }
 
+    // When TopDownHome Scene starts, if a player position is already saved, then it is restored to keep scene transitions smooth
     private void Start()
     {
         if (GameManager.Instance != null &&
@@ -34,6 +36,7 @@ public class Momma : MonoBehaviour
         }
     }
 
+    // Reads input value of keys mapped on player controller, and shows animation accordingly
     public void OnMove(InputValue value)
     {
         input = value.Get<Vector2>();
@@ -44,12 +47,14 @@ public class Momma : MonoBehaviour
             animator.SetFloat("moveY", input.y);
         }
 
+        // Prevent diagonal movement
         if (input.x != 0)
         {
             input.y = 0;
         }
     }
 
+    // Allows character to walk wherever it is walkable per frame
     private void Update()
     {
         if (!isMoving && input != Vector2.zero)
@@ -68,6 +73,7 @@ public class Momma : MonoBehaviour
         animator.SetBool("isMoving", isMoving);
     }
 
+    // Detects whether player is moving or not, and snaps player into nearest walkable unit space
     IEnumerator Move(Vector3 targetPos)
     {
         isMoving = true;
@@ -88,6 +94,7 @@ public class Momma : MonoBehaviour
         isMoving = false;
     }
 
+    // Checks for collisions with certain objects, and ensures player can only walk in areas that are not blocked
     private bool IsWalkable(Vector3 targetPos)
     {
 
@@ -104,6 +111,7 @@ public class Momma : MonoBehaviour
         return collision == null;
     }
 
+    // Trigger ability to interact when entering the object interaction zone
     private void OnTriggerEnter2D(Collider2D other)
     {
         IInteractable interactable = other.GetComponent<IInteractable>();
@@ -115,6 +123,7 @@ public class Momma : MonoBehaviour
         }
     }
 
+    // Remove ability to interact when exiting interaction zone
     private void OnTriggerExit2D(Collider2D other)
     {
         IInteractable interactable = other.GetComponent<IInteractable>();
@@ -126,6 +135,7 @@ public class Momma : MonoBehaviour
         }
     }
 
+    // When interact input is pressed, do action
     public void OnInteract(InputValue value)
     {
         if (value.isPressed && currentInteractable != null)

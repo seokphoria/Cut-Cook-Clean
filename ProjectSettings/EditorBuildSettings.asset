@@ -11,5 +11,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FridgeInterior.unity
     guid: 51813159a7e40fe4985ff9a304912901
+  - enabled: 1
+    path: Assets/Scenes/StoveTop.unity
+    guid: d87d89c74a29af0488e49dac4b764986
+  - enabled: 1
+    path: Assets/Scenes/SinkTop.unity
+    guid: 302a4976379ee2d47a7dec1106a6557e
+  - enabled: 1
+    path: Assets/Scenes/ChoppingBoard.unity
+    guid: 5155c8a8688c1b4489d1491d2e3b1a4b
+  - enabled: 1
+    path: Assets/Scenes/PrepStation.unity
+    guid: 9575df420e1fdc147b334ebf526f0938
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

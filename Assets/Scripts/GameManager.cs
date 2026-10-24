@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public Vector3 playerPosition;
     public bool hasSavedPlayerPosition = false;
     public bool hasSavedTaskTable = false;
+    public bool recipeCompleted = false;
 
     private void Awake()
     {
@@ -27,6 +28,14 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Saved Momma position: " + position);
     }
+
+    //public void SavePlayerTaskTable(Vector3 position)
+    //{
+    //    playerPosition = position;
+    //    hasSavedPlayerPosition = true;
+
+    //    Debug.Log("Saved Momma position: " + position);
+    //}
 
     //public void SaveTaskTable(blah status)
     //{
