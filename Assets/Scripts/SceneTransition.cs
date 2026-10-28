@@ -30,13 +30,25 @@ public class SceneTransition : MonoBehaviour
         StartCoroutine(FadeOutAndLoad(sceneName));
     }
 
-    private IEnumerator FadeOutAndLoad(string sceneName)
+    private IEnumerator FadeOutAndLoad(
+    string sceneName)
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySceneClose();
+        }
+
         yield return Fade(0f, 1f);
 
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        UnityEngine.SceneManagement
+            .SceneManager.LoadScene(sceneName);
 
         yield return null;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySceneOpen();
+        }
 
         yield return Fade(1f, 0f);
     }

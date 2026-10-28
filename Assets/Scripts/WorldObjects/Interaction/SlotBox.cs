@@ -7,9 +7,14 @@ public class SlotBox : MonoBehaviour
     public PickupObject StoredItem { get; private set; }
     public bool IsEmpty => StoredItem == null;
 
+    [SerializeField] private GameObject hoverOutline;
+
     private void Awake()
     {
         boxCollider = GetComponent<Collider2D>();
+
+        if (hoverOutline != null)
+            hoverOutline.SetActive(false);
     }
 
     public bool Contains(Vector2 position)
@@ -38,5 +43,17 @@ public class SlotBox : MonoBehaviour
         }
 
         StoredItem = null;
+    }
+
+    public void ShowHighlight()
+    {
+        if (hoverOutline != null)
+            hoverOutline.SetActive(true);
+    }
+
+    public void HideHighlight()
+    {
+        if (hoverOutline != null)
+            hoverOutline.SetActive(false);
     }
 }

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - RecipeCard
   - FoodObject
+  - Utensil
   layers:
   - Default
   - TransparentFX

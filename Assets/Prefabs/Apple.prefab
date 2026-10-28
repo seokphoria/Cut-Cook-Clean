@@ -129,6 +129,8 @@ MonoBehaviour:
   isPlated: 0
   grimeSprite: {fileID: 0}
   grimeFadeTime: 1
+  mainSprite: {fileID: 0}
+  choppedSprite: {fileID: 8635509369764243348, guid: ecf7551312abf18419bfe90422538f12, type: 3}
 --- !u!61 &2442170997876585838
 BoxCollider2D:
   m_ObjectHideFlags: 0

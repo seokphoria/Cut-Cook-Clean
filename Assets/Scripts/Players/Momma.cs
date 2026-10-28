@@ -15,7 +15,9 @@ public class Momma : MonoBehaviour
     private BoxCollider2D feetCollider;
 
     private IInteractable currentInteractable;
-    
+
+    private bool walkingSoundPlaying = false;
+
     // Grab necessary components at game start
     private void Awake()
     {
@@ -71,6 +73,8 @@ public class Momma : MonoBehaviour
         }
 
         animator.SetBool("isMoving", isMoving);
+
+        UpdateWalkingSound();
     }
 
     // Detects whether player is moving or not, and snaps player into nearest walkable unit space
@@ -144,5 +148,37 @@ public class Momma : MonoBehaviour
             GameManager.Instance.SavePlayerPosition(transform.position);
             currentInteractable.Interact();
         }
+    }
+
+    private void UpdateWalkingSound()
+    {
+        if (AudioManager.Instance == null)
+            return;
+
+        if (isMoving && !walkingSoundPlaying)
+        {
+            AudioManager.Instance.StartWalking();
+
+            walkingSoundPlaying = true;
+        }
+        else if (!isMoving &&
+                 input == Vector2.zero &&
+                 walkingSoundPlaying)
+        {
+            AudioManager.Instance.StopWalking();
+
+            walkingSoundPlaying = false;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (walkingSoundPlaying &&
+            AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopWalking();
+        }
+
+        walkingSoundPlaying = false;
     }
 }

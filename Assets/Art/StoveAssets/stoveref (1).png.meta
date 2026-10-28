@@ -1,0 +1,477 @@
+fileFormatVersion: 2
+guid: 5dbf4aa136179864cbc96e361f0ae18a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8937448067861739938
+    second: stoveref (1)_0
+  - first:
+      213: 8541237567952799609
+    second: stoveref (1)_1
+  - first:
+      213: -3529470203011675142
+    second: stoveref (1)_2
+  - first:
+      213: 19906360539790817
+    second: stoveref (1)_3
+  - first:
+      213: 7968536971457091505
+    second: stoveref (1)_4
+  - first:
+      213: 2671511707830036668
+    second: stoveref (1)_5
+  - first:
+      213: 1754266766015618659
+    second: stoveref (1)_6
+  - first:
+      213: 8154307979876619234
+    second: stoveref (1)_7
+  - first:
+      213: 7712599547132451364
+    second: stoveref (1)_8
+  - first:
+      213: -886223513395283402
+    second: stoveref (1)_9
+  - first:
+      213: -4960300484393845005
+    second: stoveref (1)_10
+  - first:
+      213: -3824185637312106847
+    second: stoveref (1)_11
+  - first:
+      213: -1381856175595589508
+    second: stoveref (1)_12
+  - first:
+      213: -4883857516827780845
+    second: stoveref (1)_13
+  - first:
+      213: -1064667833139709634
+    second: stoveref (1)_14
+  - first:
+      213: -4271043634819077497
+    second: stoveref (1)_15
+  - first:
+      213: -7466545457074501537
+    second: stoveref (1)_16
+  - first:
+      213: -2317558775792534604
+    second: stoveref (1)_17
+  - first:
+      213: 8182352347524451363
+    second: stoveref (1)_18
+  - first:
+      213: -5868634429956624574
+    second: stoveref (1)_19
+  - first:
+      213: 7797660615379752177
+    second: stoveref (1)_20
+  - first:
+      213: -4525917393158288747
+    second: stoveref (1)_21
+  - first:
+      213: -4488534281545787968
+    second: stoveref (1)_22
+  - first:
+      213: 8298100120186018351
+    second: stoveref (1)_23
+  - first:
+      213: -5964588277937158078
+    second: stoveref (1)_24
+  - first:
+      213: 1193476489294305561
+    second: stoveref (1)_25
+  - first:
+      213: 4546901690301267464
+    second: stoveref (1)_26
+  - first:
+      213: -1038431162819465322
+    second: stoveref (1)_27
+  - first:
+      213: -8963647343363160475
+    second: stoveref (1)_28
+  - first:
+      213: 4495252582467880507
+    second: stoveref (1)_29
+  - first:
+      213: -2212242130150021580
+    second: stoveref (1)_30
+  - first:
+      213: 8790150902454979512
+    second: stoveref (1)_31
+  - first:
+      213: 2746726860001184930
+    second: stoveref (1)_32
+  - first:
+      213: 7995847463529618389
+    second: stoveref (1)_33
+  - first:
+      213: 681670534488102153
+    second: stoveref (1)_34
+  - first:
+      213: 4550113639054346898
+    second: stoveref (1)_35
+  - first:
+      213: 2129570082466677106
+    second: stoveref (1)_36
+  - first:
+      213: 3226879520513606873
+    second: stoveref (1)_37
+  - first:
+      213: 114693659733632342
+    second: stoveref (1)_38
+  - first:
+      213: -2950351326345832835
+    second: stoveref (1)_39
+  - first:
+      213: 4256994597735897477
+    second: stoveref (1)_40
+  - first:
+      213: -7927947496566396145
+    second: stoveref (1)_41
+  - first:
+      213: -9025168598195900659
+    second: stoveref (1)_42
+  - first:
+      213: 2257379374646305188
+    second: stoveref (1)_43
+  - first:
+      213: 2789127775137897185
+    second: stoveref (1)_44
+  - first:
+      213: 7739470607876627182
+    second: stoveref (1)_45
+  - first:
+      213: -4834227577902213204
+    second: stoveref (1)_46
+  - first:
+      213: 1589020494160994723
+    second: stoveref (1)_47
+  - first:
+      213: -344119911017874660
+    second: stoveref (1)_48
+  - first:
+      213: -6772472312552498019
+    second: stoveref (1)_49
+  - first:
+      213: 2000247470667790838
+    second: stoveref (1)_50
+  - first:
+      213: 6064526739267958603
+    second: stoveref (1)_51
+  - first:
+      213: -4568170390788497373
+    second: stoveref (1)_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stoveref (1)_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56899cb55ec7f380800000000000000
+      internalID: -8937448067861739938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9774c0c8052988670800000000000000
+      internalID: 8541237567952799609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbc920ec8dc40fc0800000000000000
+      internalID: -3529470203011675142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edbebcbab8b64000800000000000000
+      internalID: 19906360539790817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7544b082ee59e60800000000000000
+      internalID: 7968536971457091505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8a1867ebd131520800000000000000
+      internalID: 2671511707830036668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e52a54458685810800000000000000
+      internalID: 1754266766015618659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stoveref (1)_7
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3dda187ebe92170800000000000000
+      internalID: 8154307979876619234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8be2887fab176c64889e70c6a59b7c21
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":320.0,"y":192.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      stoveref (1)_0: -8937448067861739938
+      stoveref (1)_1: 8541237567952799609
+      stoveref (1)_2: -3529470203011675142
+      stoveref (1)_3: 19906360539790817
+      stoveref (1)_4: 7968536971457091505
+      stoveref (1)_5: 2671511707830036668
+      stoveref (1)_6: 1754266766015618659
+      stoveref (1)_7: 8154307979876619234
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

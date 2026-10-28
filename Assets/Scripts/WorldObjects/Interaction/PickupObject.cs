@@ -22,6 +22,9 @@ public class PickupObject : MonoBehaviour
     [SerializeField] private SpriteRenderer grimeSprite;
     [SerializeField] private float grimeFadeTime = 1f;
 
+    [SerializeField] private SpriteRenderer mainSprite;
+    [SerializeField] private Sprite choppedSprite;
+
     public ItemLocation Location { get; private set; } = ItemLocation.World;
     public string StoredScene { get; private set; } = "";
     public Vector3 StoredPosition { get; private set; }
@@ -94,6 +97,11 @@ public class PickupObject : MonoBehaviour
         return CompareTag("FoodObject");
     }
 
+    public bool IsUtensil()
+    {
+        return CompareTag("Utensil");
+    }
+
     public void Wash()
     {
         if (!IsFoodObject() || isWashed)
@@ -153,6 +161,9 @@ public class PickupObject : MonoBehaviour
         if (!IsFoodObject())
             return;
 
+        if (isChopped)
+            return;
+
         if (!isWashed)
         {
             Debug.Log(itemID + " must be washed first!");
@@ -161,12 +172,14 @@ public class PickupObject : MonoBehaviour
 
         isChopped = true;
 
-        if (itemID == "apple")
+        if (mainSprite != null && choppedSprite != null)
         {
-            TaskManager.Instance.CompleteRecipeStep(
-                "chop_apple"
-            );
+            mainSprite.sprite = choppedSprite;
         }
+
+        TaskManager.Instance.CompleteRecipeStep(
+            "chop_apple"
+        );
 
         Debug.Log(itemID + " has been chopped!");
     }

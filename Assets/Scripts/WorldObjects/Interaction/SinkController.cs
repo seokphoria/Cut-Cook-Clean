@@ -14,6 +14,12 @@ public class SinkController : MonoBehaviour
     {
         Debug.Log("Sink button pressed");
         waterAnimator.SetBool("IsButtonPressed", true);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayButtonPressed();
+            AudioManager.Instance.StartFaucet();
+        }
     }
 
     public void OnSinkButtonReleased()
@@ -22,11 +28,24 @@ public class SinkController : MonoBehaviour
         waterAnimator.SetBool("IsButtonPressed", false);
 
         waterZone.enabled = false;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopFaucet();
+        }
     }
 
     public void EnableWaterZone()
     {
         Debug.Log("Water zone ENABLED");
         waterZone.enabled = true;
+    }
+
+    private void OnDisable()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopFaucet();
+        }
     }
 }

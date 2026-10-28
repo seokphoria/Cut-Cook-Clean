@@ -10,31 +10,58 @@ public class WaterZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        PickupObject food =
-            other.GetComponentInParent<PickupObject>();
+        Debug.Log("WATER ZONE ENTERED BY: " + other.name);
 
-        if (food == null)
+        PickupObject pickup = other.GetComponentInParent<PickupObject>();
+
+        if (pickup == null)
         {
-            Debug.Log("Water touched something, but it isn't a PickupObject");
+            Debug.Log("Water touched something, " + "but it isn't a PickupObject");
+
             return;
         }
 
-        if (!food.IsFoodObject())
+
+        // POT
+        PotController pot = pickup.GetComponent<PotController>();
+
+        if (pot != null)
         {
-            Debug.Log(food.name + " isn't a FoodObject");
+            TryFillPot(pot);
             return;
         }
 
-        if (food.IsWashed)
+        // BOWL
+        BowlController bowl =
+            pickup.GetComponent<BowlController>();
+
+        if (bowl != null)
         {
-            Debug.Log(food.name + " is already washed");
+            TryFillBowl(bowl);
             return;
         }
 
-        Debug.Log("Started washing " + food.name);
 
-        currentFood = food;
-        washCoroutine = StartCoroutine(WashFood(food));
+        // FOOD
+        if (!pickup.IsFoodObject())
+        {
+            Debug.Log(pickup.name + " isn't a FoodObject");
+
+            return;
+        }
+
+        if (pickup.IsWashed)
+        {
+            Debug.Log(pickup.name + " is already washed");
+
+            return;
+        }
+
+        Debug.Log("Started washing " + pickup.name);
+
+        currentFood = pickup;
+
+        washCoroutine = StartCoroutine(WashFood(pickup));
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -79,6 +106,71 @@ public class WaterZone : MonoBehaviour
         }
 
         currentFood = null;
+    }
+
+    private void TryFillPot(PotController pot)
+    {
+        if (pot == null)
+            return;
+
+        if (pot.HasWater)
+        {
+            Debug.Log("Pot already contains water");
+            return;
+        }
+
+        if (TaskManager.Instance == null)
+            return;
+
+        RecipeStep waterStep = TaskManager.Instance.GetIncompleteWaterStep();
+
+        if (waterStep == null)
+        {
+            Debug.Log("Active recipe does not currently require water");
+            return;
+        }
+
+        Debug.Log("Recipe requires water - filling pot");
+
+        pot.FillWithWater(waterStep.stepID);
+    }
+
+    private void TryFillBowl(BowlController bowl)
+    {
+        if (bowl.HasWater)
+        {
+            Debug.Log(
+                "Bowl already contains water"
+            );
+
+            return;
+        }
+
+        if (TaskManager.Instance == null ||
+            TaskManager.Instance.ActiveRecipe == null)
+        {
+            return;
+        }
+
+        RecipeStep doughStep =
+            TaskManager.Instance.ActiveRecipe.steps.Find(
+                step =>
+                    !step.completed &&
+                    step.usesBowl &&
+                    step.requiresBowlWater
+            );
+
+        if (doughStep == null)
+        {
+            Debug.Log(
+                "Active recipe does not require " +
+                "water in the bowl"
+            );
+
+            return;
+        }
+
+        bowl.FillWithWater();
     }
 
     private void OnDisable()

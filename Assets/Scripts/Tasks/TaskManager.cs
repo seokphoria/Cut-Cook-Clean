@@ -22,13 +22,39 @@ public class TaskManager : MonoBehaviour
 
     [SerializeField] private EquipBox equipBox;
     [SerializeField] private SlotBox[] inventorySlots;
+    [SerializeField] private SlotBox utensilSlot;
     [SerializeField] private GameObject pouchInventory;
+    [SerializeField] private GameObject utensilInventory;
 
     [SerializeField] private GameObject taskTable;
     [SerializeField] private TMP_Text recipeStepsText;
 
+    [Header("Score UI")]
+    [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private TMP_Text highScoreText;
+    [SerializeField] private TMP_Text timerText;
+    [SerializeField] private TMP_Text bestTimeText;
+
+    [Header("Summary UI")]
+    [SerializeField] private GameObject summaryPanel;
+    [SerializeField] private TMP_Text summaryTitleText;
+
+    [SerializeField] private TMP_Text summaryStepsText;
+
+    [SerializeField] private TMP_Text summaryTotalTimeText;
+    [SerializeField] private TMP_Text summaryTotalPointsText;
+
     public EquipBox EquipBox => equipBox;
     public SlotBox[] InventorySlots => inventorySlots;
+    public SlotBox UtensilSlot => utensilSlot;
+
+    public float RecipeTime { get; private set; }
+    public float BestTime { get; private set; }
+
+    private bool recipeTimerRunning = false;
+
+    public bool RecipeTimerRunning =>
+        recipeTimerRunning;
 
     private void Awake()
     {
@@ -41,10 +67,17 @@ public class TaskManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        highScore = PlayerPrefs.GetInt("HighScore", 0);
-
         SceneManager.sceneLoaded += OnSceneLoaded;
-        //GenerateTasks();
+    }
+
+    private void Update()
+    {
+        if (!recipeTimerRunning)
+            return;
+
+        RecipeTime += Time.deltaTime;
+
+        UpdateScoreUI();
     }
 
     private void OnDestroy()
@@ -60,10 +93,12 @@ public class TaskManager : MonoBehaviour
         if (scene.name == "TopDownHome")
         {
             pouchInventory.SetActive(false);
+            utensilInventory.SetActive(false);
         }
         else
         {
             pouchInventory.SetActive(true);
+            utensilInventory.SetActive(true);
         }
 
         UpdatePersistentItems(scene);
@@ -144,6 +179,11 @@ public class TaskManager : MonoBehaviour
             recipeCollider.enabled = false;
 
         ActivateRecipe(recipe.ItemID);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayEquip();
+        }
     }
 
     public void EquipFood(PickupObject food, SlotBox slot)
@@ -161,7 +201,42 @@ public class TaskManager : MonoBehaviour
         food.ClearStoredScene();
         slot.StoreItem(food);
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayEquip();
+        }
+
         Debug.Log("Stored " + food.name + " in inventory!");
+    }
+
+    public void EquipUtensil(PickupObject utensil)
+    {
+        if (utensil == null || utensilSlot == null)
+            return;
+
+        if (!utensil.IsUtensil())
+            return;
+
+        if (!utensilSlot.IsEmpty)
+        {
+            Debug.Log("Utensil slot is already occupied!");
+            return;
+        }
+
+        utensil.SetLocation(ItemLocation.Inventory);
+        utensil.ClearStoredScene();
+
+        utensilSlot.StoreItem(utensil);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayEquip();
+        }
+
+        Debug.Log(
+            "Stored " + utensil.name +
+            " in utensil slot!"
+        );
     }
 
     public Transform GetPersistentTransform()
@@ -227,10 +302,30 @@ public class TaskManager : MonoBehaviour
             return;
         }
 
-        Debug.Log(
-            "Activated recipe: " +
-            ActiveRecipe.recipeName
-        );
+        Debug.Log("Activated recipe: " + ActiveRecipe.recipeName);
+
+        // Loads records specifically for this recipe.
+        string highScoreKey =
+            "HighScore_" +
+            ActiveRecipe.recipeID;
+
+        string bestTimeKey =
+            "BestTime_" +
+            ActiveRecipe.recipeID;
+
+        highScore =
+            PlayerPrefs.GetInt(
+                highScoreKey,
+                0
+            );
+
+        BestTime =
+            PlayerPrefs.GetFloat(
+                bestTimeKey,
+                0f
+            );
+
+        StartRecipeRun();
 
         RefreshRecipeUI();
     }
@@ -260,12 +355,7 @@ public class TaskManager : MonoBehaviour
             return;
         }
 
-        nextStep.completed = true;
-
-        Debug.Log(
-            "Completed: " +
-            nextStep.description
-        );
+        RecordStepCompletion(nextStep);
 
         RefreshRecipeUI();
 
@@ -273,6 +363,61 @@ public class TaskManager : MonoBehaviour
         {
             CompleteRecipe();
         }
+    }
+
+    public void CompleteRecipeStepOutOfOrder(string stepID)
+    {
+        if (ActiveRecipe == null)
+            return;
+
+        RecipeStep step =
+            ActiveRecipe.steps.Find(
+                recipeStep =>
+                    recipeStep.stepID == stepID
+            );
+
+        if (step == null)
+        {
+            Debug.LogWarning(
+                "Recipe step not found: " + stepID
+            );
+
+            return;
+        }
+
+        if (step.completed)
+            return;
+
+        RecordStepCompletion(step);
+
+        RefreshRecipeUI();
+
+        if (ActiveRecipe.IsCompleted())
+        {
+            CompleteRecipe();
+        }
+    }
+
+    public RecipeStep GetCurrentStep()
+    {
+        if (ActiveRecipe == null)
+            return null;
+
+        return ActiveRecipe.steps.Find(
+            step => !step.completed
+        );
+    }
+
+    public RecipeStep GetIncompleteWaterStep()
+    {
+        if (ActiveRecipe == null)
+            return null;
+
+        return ActiveRecipe.steps.Find(
+            step =>
+                step.requiresWater &&
+                !step.completed
+        );
     }
 
     private void RefreshRecipeUI()
@@ -289,7 +434,7 @@ public class TaskManager : MonoBehaviour
         {
             if (step.completed)
             {
-                stepText += "✓ ";
+                stepText += "+ ";
             }
             else
             {
@@ -304,25 +449,276 @@ public class TaskManager : MonoBehaviour
 
     private void CompleteRecipe()
     {
+        recipeTimerRunning = false;
+
         Debug.Log(
             ActiveRecipe.recipeName +
             " COMPLETE!"
         );
 
-        score += ActiveRecipe.points;
+        Debug.Log(
+            "FINAL TIME: " +
+            FormatTime(RecipeTime) +
+            " | FINAL SCORE: " +
+            score
+        );
 
+        string highScoreKey =
+            "HighScore_" +
+            ActiveRecipe.recipeID;
+
+        string bestTimeKey =
+            "BestTime_" +
+            ActiveRecipe.recipeID;
+
+
+        // HIGH SCORE
         if (score > highScore)
         {
             highScore = score;
 
             PlayerPrefs.SetInt(
-                "HighScore",
+                highScoreKey,
                 highScore
             );
-
-            PlayerPrefs.Save();
         }
 
+
+        // BEST TIME
+        if (BestTime <= 0f ||
+            RecipeTime < BestTime)
+        {
+            BestTime = RecipeTime;
+
+            PlayerPrefs.SetFloat(
+                bestTimeKey,
+                BestTime
+            );
+        }
+
+        PlayerPrefs.Save();
+
+        UpdateScoreUI();
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance
+                .PlayRecipeComplete();
+        }
+
+        ShowSummaryCard();
+    }
+
+    private void StartRecipeRun()
+    {
+        score = 0;
+        RecipeTime = 0f;
+        recipeTimerRunning = true;
+
+        foreach (RecipeStep step in ActiveRecipe.steps)
+        {
+            step.completed = false;
+            step.completionTime = 0f;
+            step.stepDuration = 0f;
+            step.pointsAwarded = 0;
+        }
+
+        UpdateScoreUI();
+
+        Debug.Log("Recipe timer started!");
+    }
+
+    private int CalculateStepPoints(RecipeStep step, float duration)
+    {
+        if (duration <= step.targetTime)
+        {
+            return step.maxPoints;
+        }
+
+        if (duration >= step.slowTime)
+        {
+            return step.minimumPoints;
+        }
+
+        float normalized =
+            Mathf.InverseLerp(
+                step.targetTime,
+                step.slowTime,
+                duration
+            );
+
+        return Mathf.RoundToInt(
+            Mathf.Lerp(
+                step.maxPoints,
+                step.minimumPoints,
+                normalized
+            )
+        );
+    }
+
+    private void RecordStepCompletion(
+    RecipeStep step)
+    {
+        if (step == null || step.completed)
+            return;
+
+        step.completed = true;
+
+        step.completionTime = RecipeTime;
+
+        step.stepDuration = RecipeTime;
+
+        step.pointsAwarded =
+            CalculateStepPoints(
+                step,
+                step.stepDuration
+            );
+
+        score += step.pointsAwarded;
+
+        Debug.Log(
+            "Completed: " +
+            step.description +
+            " | Time: " +
+            step.stepDuration.ToString("F2") +
+            " sec | +" +
+            step.pointsAwarded +
+            " points"
+        );
+
+        UpdateScoreUI();
+    }
+
+    private void UpdateScoreUI()
+    {
+        if (scoreText != null)
+        {
+            scoreText.text =
+                "Score: " + score;
+        }
+
+        if (highScoreText != null)
+        {
+            highScoreText.text =
+                "High Score: " + highScore;
+        }
+
+        if (timerText != null)
+        {
+            timerText.text =
+                FormatTime(RecipeTime);
+        }
+
+        if (bestTimeText != null)
+        {
+            if (BestTime > 0f)
+            {
+                bestTimeText.text =
+                    "Best: " +
+                    FormatTime(BestTime);
+            }
+            else
+            {
+                bestTimeText.text =
+                    "Best: --:--.--";
+            }
+        }
+    }
+
+    private string FormatTime(float time)
+    {
+        int minutes =
+            Mathf.FloorToInt(time / 60f);
+
+        int seconds =
+            Mathf.FloorToInt(time % 60f);
+
+        int hundredths =
+            Mathf.FloorToInt(
+                (time * 100f) % 100f
+            );
+
+        return string.Format(
+            "{0:00}:{1:00}.{2:00}",
+            minutes,
+            seconds,
+            hundredths
+        );
+    }
+
+    private void ShowSummaryCard()
+    {
+        if (ActiveRecipe == null ||
+            summaryPanel == null)
+        {
+            return;
+        }
+
+        if (summaryTitleText != null)
+        {
+            summaryTitleText.text =
+                ActiveRecipe.recipeName +
+                " Complete!";
+        }
+
+        string summaryText = "";
+
+        foreach (RecipeStep step in ActiveRecipe.steps)
+        {
+            string displayName =
+                TruncateStepName(
+                    step.description,
+                    13
+                );
+
+            summaryText +=
+                displayName +
+                "\t" +
+                step.stepDuration.ToString("F2") +
+                "s\t+" +
+                step.pointsAwarded +
+                "\n";
+        }
+
+        if (summaryStepsText != null)
+        {
+            summaryStepsText.text =
+                summaryText;
+        }
+
+        if (summaryTotalTimeText != null)
+        {
+            summaryTotalTimeText.text =
+                "Total Time: " +
+                FormatTime(RecipeTime);
+        }
+
+        if (summaryTotalPointsText != null)
+        {
+            summaryTotalPointsText.text =
+                "Total Score: " +
+                score;
+        }
+
+        summaryPanel.SetActive(true);
+
+        Debug.Log("SUMMARY CARD SHOWN!");
+    }
+
+    public void CloseSummary()
+    {
+        Debug.Log("CLOSE SUMMARY CLICKED!");
+
+        if (summaryPanel != null)
+        {
+            summaryPanel.SetActive(false);
+        }
+
+        FinishRecipeCleanup();
+    }
+
+    private void FinishRecipeCleanup()
+    {
         recipeEquipped = false;
 
         if (savedObject != null)
@@ -334,53 +730,25 @@ public class TaskManager : MonoBehaviour
         ActiveRecipe = null;
 
         RefreshRecipeUI();
+
+        Debug.Log(
+            "Recipe summary closed - ready for next recipe"
+        );
     }
 
-    //private void GenerateTasks()
-    //{
-    //    activeTasks.Clear();
+    private string TruncateStepName(
+    string text,
+    int maxLength)
+    {
+        if (string.IsNullOrEmpty(text))
+            return "";
 
-    //    List<TaskData> availableTasks =
-    //        new List<TaskData>(taskPool);
+        if (text.Length <= maxLength)
+            return text;
 
-    //    int numberOfTasks = Mathf.Min(5, availableTasks.Count);
-
-    //    for (int i = 0; i < numberOfTasks; i++)
-    //    {
-    //        int randomIndex =
-    //            Random.Range(0, availableTasks.Count);
-
-    //        TaskData selected = availableTasks[randomIndex];
-
-    //        activeTasks.Add(selected);
-    //        availableTasks.RemoveAt(randomIndex);
-    //    }
-    //}
-
-    //public void CompleteTask(string taskID)
-    //{
-    //    TaskData task =
-    //        activeTasks.Find(t => t.id == taskID);
-
-    //    if (task == null || task.completed)
-    //        return;
-
-    //    task.completed = true;
-
-    //    score += task.points;
-
-    //    Debug.Log(
-    //        task.displayName +
-    //        " completed! +" +
-    //        task.points
-    //    );
-
-    //    if (score > highScore)
-    //    {
-    //        highScore = score;
-
-    //        PlayerPrefs.SetInt("HighScore", highScore);
-    //        PlayerPrefs.Save();
-    //    }
-    //}
+        return text.Substring(
+            0,
+            maxLength - 3
+        ) + "...";
+    }
 }
