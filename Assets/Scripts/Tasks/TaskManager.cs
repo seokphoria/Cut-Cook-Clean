@@ -56,6 +56,7 @@ public class TaskManager : MonoBehaviour
     public bool RecipeTimerRunning =>
         recipeTimerRunning;
 
+    // Instantiate task status in each scene start
     private void Awake()
     {
         if (Instance != null)
@@ -70,6 +71,7 @@ public class TaskManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    // Update timer if recipe started
     private void Update()
     {
         if (!recipeTimerRunning)
@@ -80,6 +82,7 @@ public class TaskManager : MonoBehaviour
         UpdateScoreUI();
     }
 
+    // When scene exits, unload
     private void OnDestroy()
     {
         if (Instance == this)
@@ -88,6 +91,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Check for scene being loaded, hide certain UI depending on scene
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "TopDownHome")
@@ -109,6 +113,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Ensures items set in scene stay persistent and do not lose position or ingredient status
     private void UpdatePersistentItems(Scene scene)
     {
         PickupObject[] items =
@@ -127,6 +132,7 @@ public class TaskManager : MonoBehaviour
                 continue;
             }
 
+            // Set objects in current scene as active and save their transform positions
             if (!string.IsNullOrEmpty(item.StoredScene))
             {
                 bool belongsHere =
@@ -143,6 +149,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Handles game start when recipe is equipped
     public void EquipRecipe(PickupObject recipe)
     {
         if (recipe == null)
@@ -154,6 +161,7 @@ public class TaskManager : MonoBehaviour
             return;
         }
 
+        // Equips recipe game object to equip box and sets it as parent in UI, sets it as active, and removes it from current scene.
         recipeEquipped = true;
         savedObject = recipe;
 
@@ -186,6 +194,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Handles equipping food objects in slot boxes
     public void EquipFood(PickupObject food, SlotBox slot)
     {
         if (food == null || slot == null)
@@ -209,6 +218,7 @@ public class TaskManager : MonoBehaviour
         Debug.Log("Stored " + food.name + " in inventory!");
     }
 
+    // Handles equipping utensil objects in utensil slot box
     public void EquipUtensil(PickupObject utensil)
     {
         if (utensil == null || utensilSlot == null)
@@ -239,11 +249,13 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // Grabs current objects saved transform
     public Transform GetPersistentTransform()
     {
         return transform;
     }
 
+    // Sets object's parent as current scene, and saves its transform position
     public void StoreInCurrentScene(PickupObject item)
     {
         if (item == null)
@@ -271,6 +283,7 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // Marks in game object as collected via world object id, therefore duplicate objects can be distinguished between scenes
     public void MarkWorldItemCollected(string worldItemID)
     {
         if (string.IsNullOrEmpty(worldItemID))
@@ -283,11 +296,13 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // Returns current collected world items
     public bool WasWorldItemCollected(string worldItemID)
     {
         return collectedWorldItems.Contains(worldItemID);
     }
 
+    // After recipe is equipped, activate recipe and start game objective
     private void ActivateRecipe(string recipeID)
     {
         ActiveRecipe =
@@ -304,7 +319,7 @@ public class TaskManager : MonoBehaviour
 
         Debug.Log("Activated recipe: " + ActiveRecipe.recipeName);
 
-        // Loads records specifically for this recipe.
+        // Loads records specifically for this recipe
         string highScoreKey =
             "HighScore_" +
             ActiveRecipe.recipeID;
@@ -330,6 +345,7 @@ public class TaskManager : MonoBehaviour
         RefreshRecipeUI();
     }
 
+    // Handles checking for completed recipe steps in order
     public void CompleteRecipeStep(string stepID)
     {
         if (ActiveRecipe == null)
@@ -343,6 +359,7 @@ public class TaskManager : MonoBehaviour
         if (nextStep == null)
             return;
 
+        // Does not allow certain steps to be completed out of order, such as chopping apple before washing
         if (nextStep.stepID != stepID)
         {
             Debug.Log(
@@ -365,6 +382,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Handles checking for recipe steps that can be completed out of order, such as making dough before apple mixture
     public void CompleteRecipeStepOutOfOrder(string stepID)
     {
         if (ActiveRecipe == null)
@@ -420,6 +438,7 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // Marks step UI as completed or incomplete
     private void RefreshRecipeUI()
     {
         if (ActiveRecipe == null)
@@ -447,6 +466,7 @@ public class TaskManager : MonoBehaviour
         recipeStepsText.text = stepText;
     }
 
+    // Handles complete recipe logic, stops timer, saves score, high score, and best time
     private void CompleteRecipe()
     {
         recipeTimerRunning = false;
@@ -472,7 +492,7 @@ public class TaskManager : MonoBehaviour
             ActiveRecipe.recipeID;
 
 
-        // HIGH SCORE
+        // High score logic
         if (score > highScore)
         {
             highScore = score;
@@ -484,7 +504,7 @@ public class TaskManager : MonoBehaviour
         }
 
 
-        // BEST TIME
+        // best time logic
         if (BestTime <= 0f ||
             RecipeTime < BestTime)
         {
@@ -509,6 +529,7 @@ public class TaskManager : MonoBehaviour
         ShowSummaryCard();
     }
 
+    // When recipe is equipped, start run timer, and load all steps to be complete
     private void StartRecipeRun()
     {
         score = 0;
@@ -528,6 +549,7 @@ public class TaskManager : MonoBehaviour
         Debug.Log("Recipe timer started!");
     }
 
+    // Set a minimum and maximum point system for completing step in a certain amount of time
     private int CalculateStepPoints(RecipeStep step, float duration)
     {
         if (duration <= step.targetTime)
@@ -556,6 +578,7 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // When step is completed, calculate and reward points as deserved
     private void RecordStepCompletion(
     RecipeStep step)
     {
@@ -589,6 +612,7 @@ public class TaskManager : MonoBehaviour
         UpdateScoreUI();
     }
 
+    // Updates score UI when it is changed
     private void UpdateScoreUI()
     {
         if (scoreText != null)
@@ -625,6 +649,7 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    // Timer logic
     private string FormatTime(float time)
     {
         int minutes =
@@ -646,6 +671,7 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // For recipe complete, show full summary card for each step, time taken, and points awarded
     private void ShowSummaryCard()
     {
         if (ActiveRecipe == null ||
@@ -705,6 +731,7 @@ public class TaskManager : MonoBehaviour
         Debug.Log("SUMMARY CARD SHOWN!");
     }
 
+    // Close summary when X button is clicked
     public void CloseSummary()
     {
         Debug.Log("CLOSE SUMMARY CLICKED!");
@@ -717,6 +744,7 @@ public class TaskManager : MonoBehaviour
         FinishRecipeCleanup();
     }
 
+    // Clean up scene once recipe is complete and summary card is closed, recipe card is taken away
     private void FinishRecipeCleanup()
     {
         recipeEquipped = false;
@@ -736,6 +764,7 @@ public class TaskManager : MonoBehaviour
         );
     }
 
+    // For long step names, truncate so summary card UI fits
     private string TruncateStepName(
     string text,
     int maxLength)

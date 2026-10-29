@@ -56,7 +56,7 @@ public class Momma : MonoBehaviour
         }
     }
 
-    // Allows character to walk wherever it is walkable per frame
+    // Detects whether player is moving or not, and allows character to walk wherever it is walkable per frame
     private void Update()
     {
         if (!isMoving && input != Vector2.zero)
@@ -77,7 +77,7 @@ public class Momma : MonoBehaviour
         UpdateWalkingSound();
     }
 
-    // Detects whether player is moving or not, and snaps player into nearest walkable unit space
+    // Snaps player into nearest walkable unit space, helper method.
     IEnumerator Move(Vector3 targetPos)
     {
         isMoving = true;
@@ -150,6 +150,7 @@ public class Momma : MonoBehaviour
         }
     }
 
+    // Plays walking sound when player is moving, and stops when player stops.
     private void UpdateWalkingSound()
     {
         if (AudioManager.Instance == null)
@@ -171,6 +172,7 @@ public class Momma : MonoBehaviour
         }
     }
 
+    // Ensures walking sound stops when switching between scenes.
     private void OnDisable()
     {
         if (walkingSoundPlaying &&

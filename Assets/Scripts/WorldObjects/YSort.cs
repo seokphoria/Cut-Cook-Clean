@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Sorting Class to ensure Momma Player overlaps with objects correctly
-
+// Sorting Class to ensure Momma Player overlaps with objects in TopDownMain scene correctly
 
 public class YSort : MonoBehaviour
 {

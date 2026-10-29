@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// Handles fading between scene transitions and reinstating scenes
 public class SceneTransition : MonoBehaviour
 {
     public static SceneTransition Instance;

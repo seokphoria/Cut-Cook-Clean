@@ -150,8 +150,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerPosition: {x: 0, y: 0, z: 0}
   hasSavedPlayerPosition: 0
-  hasSavedTaskTable: 0
-  recipeCompleted: 0
 --- !u!4 &15256923
 Transform:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Class to store and handle all sounds in inspector, separated by one shot and loop sounds.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
@@ -93,11 +94,7 @@ public class AudioManager : MonoBehaviour
         source.playOnAwake = false;
     }
 
-
-    // -------------------------
     // ONE SHOTS
-    // -------------------------
-
     private void PlayOneShot(AudioClip clip)
     {
         if (oneShotSource != null &&
@@ -157,11 +154,7 @@ public class AudioManager : MonoBehaviour
         PlayOneShot(ingredientIntoUtensilSound);
     }
 
-
-    // -------------------------
     // LOOPS
-    // -------------------------
-
     private void StartLoop(AudioSource source)
     {
         if (source != null &&

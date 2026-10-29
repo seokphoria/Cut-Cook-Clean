@@ -20,12 +20,13 @@ public class MommaHand : MonoBehaviour
         mainCamera = Camera.main;
     }
 
+    // Track cursor value
     public void OnPoint(InputValue value)
     {
         pointerPosition = value.Get<Vector2>();
     }
 
-    // When 
+    // Ensures held object is tracked frame by frame
     private void Update()
     {
         Vector3 worldPosition =
@@ -35,6 +36,7 @@ public class MommaHand : MonoBehaviour
 
         transform.position = worldPosition;
 
+        // Iterates held object position
         if (heldObject != null)
         {
             Vector3 heldPosition = worldPosition;
@@ -46,11 +48,13 @@ public class MommaHand : MonoBehaviour
 
             heldObject.transform.position = heldPosition;
 
+            // Check for object type, Utensil objects can be placed in the slot box 
             if (heldObject.IsUtensil())
             {
                 SlotBox utensilSlot =
                     TaskManager.Instance.UtensilSlot;
 
+                // Highlight over empty slot box
                 if (utensilSlot != null)
                 {
                     bool hovering =
@@ -69,6 +73,7 @@ public class MommaHand : MonoBehaviour
                 }
             }
 
+            // Establish knife object while being held, and use swipe logic to check for cuts
             KnifeController heldKnife =
                 heldObject.GetComponent<KnifeController>();
 
@@ -77,6 +82,7 @@ public class MommaHand : MonoBehaviour
                 heldKnife.CheckSwipe();
             }
 
+            // Establish bowl object while being held, and use knead logic to check for kneading progress
             BowlController heldBowl =
                 heldObject.GetComponent<BowlController>();
 
@@ -85,6 +91,7 @@ public class MommaHand : MonoBehaviour
                 heldBowl.CheckKneadingMovement();
             }
 
+            // Check for mouse dropping object
             if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
                 Debug.Log("Mouse released - dropping object");
@@ -93,6 +100,7 @@ public class MommaHand : MonoBehaviour
         }
     }
 
+    // When left mouse button is pressed, try to grab object if detected
     public void OnClick(InputValue value)
     {
 
@@ -103,6 +111,7 @@ public class MommaHand : MonoBehaviour
         TryGrabObject();
     }
 
+    // When esc button is pressed, main scene is reloaded.
     public void OnExit(InputValue value)
     {
         if (value.isPressed)
@@ -113,6 +122,7 @@ public class MommaHand : MonoBehaviour
         }
     }
 
+    // Method for grabbing objects.
     private void TryGrabObject()
     {
         Vector2 worldPosition =
@@ -120,6 +130,7 @@ public class MommaHand : MonoBehaviour
 
         Debug.Log("Trying grab at: " + worldPosition);
 
+        // Check for collisions between collider of hand and object
         Collider2D hit = Physics2D.OverlapPoint(
             worldPosition,
             pickupLayer
@@ -133,6 +144,7 @@ public class MommaHand : MonoBehaviour
 
         Debug.Log("Collider detected: " + hit.gameObject.name);
 
+        // Checks if object contains PickupObject.cs, which makes it interactable
         PickupObject pickup = hit.GetComponent<PickupObject>();
 
         if (pickup == null)
@@ -141,12 +153,15 @@ public class MommaHand : MonoBehaviour
             return;
         }
 
+        // Grabs object stored in slot box of puch inventory if there is one, such as ingredients
         SlotBox currentSlot =
             pickup.GetComponentInParent<SlotBox>();
 
+        // Grabs object stored in slot box of utensil slot if there is one, such as a utensil
         SlotBox utensilSlot =
             TaskManager.Instance.UtensilSlot;
 
+        // Checks for object atrribute, then removes it from slot box ui and assigns the current scene as the parent
         if (pickup.IsUtensil() &&
             utensilSlot != null &&
             utensilSlot.StoredItem == pickup)
@@ -182,6 +197,7 @@ public class MommaHand : MonoBehaviour
             );
         }
 
+        // Officially assigns pickup object as the held object after all the checks, and plays grab audio
         heldObject = pickup;
 
         if (AudioManager.Instance != null)
@@ -189,6 +205,7 @@ public class MommaHand : MonoBehaviour
             AudioManager.Instance.PlayGrab();
         }
 
+        // Same logic for ingredients in inventory slots, and sets current scene as parent for object
         if (currentSlot != null)
         {
             currentSlot.RemoveItem();
@@ -200,6 +217,7 @@ public class MommaHand : MonoBehaviour
             Debug.Log("Removed item from inventory slot");
         }
 
+        // Checks if current held object is a bowl, then calls kneading logic
         BowlController bowl =
             heldObject.GetComponent<BowlController>();
 
@@ -208,6 +226,7 @@ public class MommaHand : MonoBehaviour
             bowl.BeginKneading();
         }
 
+        // Hardcoded task checker, to soon implement more robust code
         if (pickup.ItemID == "apple")
         {
             TaskManager.Instance.CompleteRecipeStep(
@@ -215,6 +234,7 @@ public class MommaHand : MonoBehaviour
             );
         }
 
+        // Checks if current held object is a knife, then calls cutting logic
         KnifeController knife =
             heldObject.GetComponent<KnifeController>();
 
@@ -223,16 +243,16 @@ public class MommaHand : MonoBehaviour
             knife.BeginUse();
         }
 
-        //originalPosition = pickup.transform.position;
-
         Debug.Log("Picked up: " + pickup.name);
     }
 
+    // Method for handling dropped objects
     private void DropObject()
     {
         if (heldObject == null)
             return;
 
+        // Check if utensil is being dropped into slot box, and block if not empty
         if (heldObject.IsUtensil())
         {
             SlotBox utensilSlot =
@@ -244,8 +264,10 @@ public class MommaHand : MonoBehaviour
             }
         }
 
+        // Save position that object was dropped
         Vector2 dropPosition = heldObject.transform.position;
 
+        // Hardcoded to handle apple pie slice plating game ending logic, to soon implement more robust code
         if (heldObject.ItemID == "pie_slice")
         {
             PlateController plate =
@@ -259,8 +281,10 @@ public class MommaHand : MonoBehaviour
             }
         }
 
+        // Check if the object is a food object/usable ingredient
         if (heldObject.IsFoodObject())
         {
+            // Check if it is being placed in a pot, then add the ingredient while destroying held instance
             PotController pot =
                 GetPotAtPosition(dropPosition);
 
@@ -275,6 +299,7 @@ public class MommaHand : MonoBehaviour
                 }
             }
 
+            // Check if it is being placed in a bowl, then add the ingredient while destroying held instance
             BowlController bowl =
                 GetBowlAtPosition(dropPosition);
 
@@ -288,33 +313,33 @@ public class MommaHand : MonoBehaviour
             }
         }
 
+        // Check if it is being placed in a baking tin, then add the ingredient while destroying held instance
         BakingTinController tray =
             GetTrayAtPosition(dropPosition);
 
         if (tray != null)
         {
+            // Check for food object inside pot to be transferred
             PotController heldPot =
                 heldObject.GetComponent<PotController>();
 
             if (heldPot != null &&
                 tray.TryAddPot(heldPot))
             {
-                TaskManager.Instance
-                    .StoreInCurrentScene(heldObject);
+                TaskManager.Instance.StoreInCurrentScene(heldObject);
 
                 heldObject = null;
                 return;
             }
 
-
+            // Check for food object inside bowl to be transferred
             BowlController heldBowl =
                 heldObject.GetComponent<BowlController>();
 
             if (heldBowl != null &&
                 tray.TryAddBowl(heldBowl))
             {
-                TaskManager.Instance
-                    .StoreInCurrentScene(heldObject);
+                TaskManager.Instance.StoreInCurrentScene(heldObject);
 
                 heldObject = null;
                 return;
@@ -323,6 +348,7 @@ public class MommaHand : MonoBehaviour
 
         Debug.Log("Dropping at: " + dropPosition);
 
+        // Check if object held is recipe card, and if equip box is empty when hovered (has an open drop position where collider is)
         if (heldObject.IsRecipeCard() &&
             TaskManager.Instance.EquipBox.Contains(dropPosition))
         {
@@ -330,7 +356,8 @@ public class MommaHand : MonoBehaviour
             Debug.Log("Recipe can be equipped");
 
             TaskManager.Instance.EquipRecipe(heldObject);
-        } 
+        }
+        // Check if food object is being dropped in open inventory slot
         else if (heldObject.IsFoodObject())
         {
             foreach (SlotBox slot in TaskManager.Instance.InventorySlots)
@@ -340,6 +367,7 @@ public class MommaHand : MonoBehaviour
                     " at " + dropPosition
                 );
 
+                //Checks if slot hovered is empty and has a drop position, then equip it and assign its parent as the inventory slot box
                 if (slot != null &&
                     slot.Contains(dropPosition) &&
                     slot.IsEmpty)
@@ -358,6 +386,7 @@ public class MommaHand : MonoBehaviour
                 }
             }
         }
+        // Check if utensil is being dropped in utensil slot if empty
         else if (heldObject.IsUtensil())
         {
             SlotBox utensilSlot =
@@ -380,6 +409,7 @@ public class MommaHand : MonoBehaviour
             }
         }
 
+        // Sets object current scene as parent, and stores it in there, then plays drop sound
         TaskManager.Instance.StoreInCurrentScene(heldObject);
 
         if (AudioManager.Instance != null)
@@ -390,6 +420,7 @@ public class MommaHand : MonoBehaviour
         heldObject = null;
     }
 
+    // Checks pot position and collisions
     private PotController GetPotAtPosition(
     Vector2 position)
     {
@@ -408,6 +439,7 @@ public class MommaHand : MonoBehaviour
         return null;
     }
 
+    // Checks bowl position and collisions
     private BowlController GetBowlAtPosition(
     Vector2 position)
     {
@@ -426,6 +458,7 @@ public class MommaHand : MonoBehaviour
         return null;
     }
 
+    // Checks tray position and collisions
     private BakingTinController GetTrayAtPosition(
     Vector2 position)
     {
@@ -445,6 +478,7 @@ public class MommaHand : MonoBehaviour
         return null;
     }
 
+    // Checks plate position and collisions
     private PlateController GetPlateAtPosition(
     Vector2 position)
     {
